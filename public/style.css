@@ -1,0 +1,236 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #023430;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* App layout: 70/30 side-by-side */
+#app {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+/* Map panel */
+#map {
+  width: 70%;
+  height: 100%;
+}
+
+/* Table panel */
+#table-panel {
+  width: 30%;
+  height: 100%;
+  background: #001E2B;
+  color: #FFFFFF;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#table-panel h2 {
+  color: #00ED64;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+/* Tracking controls */
+.tracking-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tracking-controls button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.tracking-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#btn-start {
+  background: #00ED64;
+  color: #001E2B;
+}
+
+#btn-stop {
+  background: #FFFFFF;
+  color: #001E2B;
+}
+
+/* Vehicle filter */
+.vehicle-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.vehicle-filter select {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #00684A;
+  border-radius: 4px;
+  background: #023430;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Vehicle table */
+#vehicle-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#vehicle-table thead th {
+  background: #00684A;
+  color: #FFFFFF;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+#vehicle-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #023430;
+  font-size: 0.8rem;
+}
+
+/* Vehicle marker */
+.vehicle-marker {
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+  position: relative;
+}
+
+.vehicle-marker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.vehicle-marker.active {
+  filter: drop-shadow(0 0 6px rgba(0, 237, 100, 0.8));
+  transform: scale(1.25);
+}
+
+.vehicle-marker.active::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #00ED64;
+  border-radius: 50%;
+  animation: pulse-ring 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+
+/* Attribution */
+#attribution {
+  position: fixed;
+  bottom: 4px;
+  right: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 10;
+}
+
+#attribution a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+#attribution a:hover {
+  color: #FFFFFF;
+}
+
+/* Breach Alerts */
+#breach-alerts {
+  margin-top: 8px;
+}
+
+.breach-empty {
+  text-align: center;
+  padding: 12px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Risk Analysis toggle */
+.risk-analysis-controls {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+#btn-risk-analysis {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #006EFF;
+  border-radius: 4px;
+  background: transparent;
+  color: #006EFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#btn-risk-analysis.active {
+  background: #006EFF;
+  color: #FFFFFF;
+}
+
+/* Breach location table */
+#breach-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#breach-table thead th {
+  background: #006EFF;
+  color: #FFFFFF;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+#breach-table tbody tr {
+  background: #E3FCF7;
+  color: #001E2B;
+}
+
+#breach-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #FFFFFF;
+  font-size: 0.8rem;
+}

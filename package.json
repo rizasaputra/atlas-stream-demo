@@ -1,0 +1,16 @@
+{
+  "name": "vehicle-map-tracker",
+  "version": "1.0.0",
+  "description": "Vehicle tracking demo with Amazon Location Service",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-geo-routes": "^3.0.0",
+    "@aws-sdk/client-kinesis": "^3.0.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "mongodb": "^6.12.0"
+  }
+}

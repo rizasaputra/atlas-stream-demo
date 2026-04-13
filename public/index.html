@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Map Tracker</title>
+  <link rel="icon" href="/icons/leafy.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.x/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="map"></div>
+    <div id="table-panel">
+      <h2>Vehicles</h2>
+      <div class="tracking-controls">
+        <button id="btn-start">Start Tracking</button>
+        <button id="btn-stop" disabled>Stop Tracking</button>
+      </div>
+      <div class="vehicle-filter">
+        <label for="vehicle-filter">Show vehicle:</label>
+        <select id="vehicle-filter">
+          <option value="V-001">V-001</option>
+          <option value="V-002">V-002</option>
+          <option value="V-003">V-003</option>
+        </select>
+      </div>
+      <table id="vehicle-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Lat</th>
+            <th>Lng</th>
+            <th>Eng Temp</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="risk-analysis-controls">
+        <button id="btn-risk-analysis">⚠ Risk Analysis</button>
+      </div>
+      <h2 id="breach-heading">Nearby Breaches</h2>
+      <div id="breach-alerts"></div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/maplibre-gl@5.x/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+  <div id="attribution">Icons by <a href="https://www.flaticon.com/free-icons/racing-car" target="_blank">AmethystDesign</a>, <a href="https://www.flaticon.com/free-icons/luxury-car" target="_blank">Iconic Artisan</a>, <a href="https://www.flaticon.com/free-icons/pickup-car" target="_blank">Freepik</a> — Flaticon</div>
+</body>
+</html>
